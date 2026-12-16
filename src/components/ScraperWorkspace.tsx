@@ -10,10 +10,6 @@ import {
 import AdSlot from "@/components/AdSlot";
 import { HILLTOPADS_CONFIG, triggerHilltopDirectLink } from "@/lib/hilltopads";
 import {
-  parseClientKeywords,
-  scrapeYouTubeClient,
-} from "@/lib/client-youtube-scraper";
-import {
   combineLocalJobs,
   deleteLocalJob,
   downloadVideosFile,
@@ -84,7 +80,6 @@ export default function ScraperWorkspace() {
   const [verify, setVerify] = useState(true);
   const [sortBy, setSortBy] = useState<"relevance" | "views" | "trending" | "latest">("relevance");
   const [loading, setLoading] = useState(false);
-  const [statusText, setStatusText] = useState("");
   const [error, setError] = useState<string | null>(null);
 
   const [job, setJob] = useState<ScrapeJob | null>(null);
@@ -120,66 +115,28 @@ export default function ScraperWorkspace() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     triggerHilltopDirectLink();
-
-    const parsedKeywords = parseClientKeywords(keywords);
-    const parsedCount = Math.floor(Number(count));
-    if (parsedKeywords.length === 0) {
-      setError("Enter at least one topic or keyword.");
-      return;
-    }
-    if (parsedKeywords.length > 20) {
-      setError("Please use 20 keywords or fewer.");
-      return;
-    }
-    if (!Number.isFinite(parsedCount) || parsedCount < 1 || parsedCount > 500) {
-      setError("Number of URLs must be between 1 and 500.");
-      return;
-    }
-
     setError(null);
     setElapsed(0);
-    setStatusText("Starting browser-side search…");
     setLoading(true);
     setJob(null);
     setVideos([]);
     setCombineStats(null);
-
     try {
-      let result: { job: ScrapeJob; videos: ScrapedVideo[] };
-      try {
-        // Primary: 100% client-side Piped API with auto-fallback (uses user's IP, zero cookies)
-        result = await scrapeYouTubeClient(parsedKeywords, parsedCount, {
-          verifyActive: verify,
-          sortBy,
-          onStatus: setStatusText,
-        });
-      } catch {
-        // Secondary fallback: server API route only if all public Piped instances fail
-        setStatusText("Public Piped instances busy — trying backup endpoint…");
-        const res = await fetch("/api/scrape", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            keywords,
-            count: parsedCount,
-            verifyActive: verify,
-            sortBy,
-          }),
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error ?? "Scrape failed");
-        result = { job: data.job, videos: data.videos };
-      }
-
-      saveLocalJob(result.job, result.videos);
-      setJob(result.job);
-      setVideos(result.videos);
+      const res = await fetch("/api/scrape", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ keywords, count, verifyActive: verify, sortBy }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? "Scrape failed");
+      saveLocalJob(data.job, data.videos);
+      setJob(data.job);
+      setVideos(data.videos);
       loadHistory();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
     } finally {
       setLoading(false);
-      setStatusText("");
     }
   }
 
@@ -470,7 +427,7 @@ export default function ScraperWorkspace() {
               </button>
               {loading && (
                 <p className="mt-2 text-center text-xs text-slate-500">
-                  {statusText || "Running in your browser… Keep this tab open."}
+                  Large requests can take up to 50 seconds. Keep this tab open.
                 </p>
               )}
 
