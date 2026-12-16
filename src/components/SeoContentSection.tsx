@@ -1,3 +1,6 @@
+import AdSlot from "@/components/AdSlot";
+import { HILLTOPADS_CONFIG } from "@/lib/hilltopads";
+
 export default function SeoContentSection() {
   return (
     <section
@@ -51,7 +54,7 @@ export default function SeoContentSection() {
       </article>
 
       {/* Features & Use Cases */}
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="space-y-6">
         <article className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
           <h2 className="text-lg font-bold text-slate-900">
             Why Use This YouTube Link Extractor?
@@ -76,6 +79,17 @@ export default function SeoContentSection() {
             </li>
           </ul>
         </article>
+
+        {/* Placement 3: Content / FAQ Native Banner */}
+        {/* HILLTOPADS_NATIVE_FAQ_BANNER_SCRIPT_HERE */}
+        <div className="flex justify-center">
+          <AdSlot
+            id="hilltopads-content-native"
+            variant="native"
+            scriptSrc={HILLTOPADS_CONFIG.contentNativeScriptSrc}
+            placeholderComment="HILLTOPADS_NATIVE_FAQ_BANNER_SCRIPT_HERE (728x90 / 336x280)"
+          />
+        </div>
 
         <article className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
           <h2 className="text-lg font-bold text-slate-900">

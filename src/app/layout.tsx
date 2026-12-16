@@ -1,14 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Plus_Jakarta_Sans } from "next/font/google";
 import { getSiteUrl, SEO_CONFIG } from "@/lib/seo";
 import "./globals.css";
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-sans",
-});
 
 const siteUrl = getSiteUrl();
 
@@ -58,6 +51,10 @@ export const metadata: Metadata = {
     },
   },
   category: "technology",
+  other: {
+    "5b4fd940f69110c331a96a81caec4ee4bfda8066":
+      "5b4fd940f69110c331a96a81caec4ee4bfda8066",
+  },
 };
 
 const jsonLd = {
@@ -127,7 +124,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={plusJakarta.variable}>
+    <html lang="en">
       <body className="min-h-screen bg-slate-100 font-sans text-slate-900 antialiased">
         <script
           type="application/ld+json"

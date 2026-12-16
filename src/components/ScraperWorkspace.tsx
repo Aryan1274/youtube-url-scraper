@@ -7,6 +7,8 @@ import {
   parseJsonFile,
   type ParsedVideoItem,
 } from "@/lib/file-parser";
+import AdSlot from "@/components/AdSlot";
+import { HILLTOPADS_CONFIG, triggerHilltopDirectLink } from "@/lib/hilltopads";
 import {
   combineLocalJobs,
   deleteLocalJob,
@@ -40,25 +42,29 @@ function DownloadButtons({
   videos: ScrapedVideo[];
 }) {
   const cls = "rounded-lg px-3 py-2 text-sm font-semibold transition cursor-pointer";
+  const handleDownload = (format: "txt" | "csv" | "json") => {
+    downloadVideosFile(job, videos, format);
+    triggerHilltopDirectLink();
+  };
   return (
     <div className="flex flex-wrap gap-2">
       <button
         type="button"
-        onClick={() => downloadVideosFile(job, videos, "txt")}
+        onClick={() => handleDownload("txt")}
         className={`${cls} bg-red-600 text-white hover:bg-red-700`}
       >
         ⬇ TXT (URLs only)
       </button>
       <button
         type="button"
-        onClick={() => downloadVideosFile(job, videos, "csv")}
+        onClick={() => handleDownload("csv")}
         className={`${cls} bg-slate-800 text-white hover:bg-slate-900`}
       >
         ⬇ CSV
       </button>
       <button
         type="button"
-        onClick={() => downloadVideosFile(job, videos, "json")}
+        onClick={() => handleDownload("json")}
         className={`${cls} bg-slate-200 text-slate-800 hover:bg-slate-300`}
       >
         ⬇ JSON
@@ -108,6 +114,7 @@ export default function ScraperWorkspace() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    triggerHilltopDirectLink();
     setError(null);
     setElapsed(0);
     setLoading(true);
@@ -157,6 +164,7 @@ export default function ScraperWorkspace() {
     const found = getLocalJobWithVideos(id);
     if (!found) return;
     downloadVideosFile(found.job, found.videos, format);
+    triggerHilltopDirectLink();
   }
 
   async function copyAll() {
@@ -422,6 +430,17 @@ export default function ScraperWorkspace() {
                   Large requests can take up to 50 seconds. Keep this tab open.
                 </p>
               )}
+
+              {/* Placement 2: Action Zone Rectangle Banner (300x250) */}
+              {/* HILLTOPADS_BANNER_300x250_SCRIPT_HERE */}
+              <div className="mt-5 flex justify-center">
+                <AdSlot
+                  id="hilltopads-action-rectangle"
+                  variant="rectangle"
+                  scriptSrc={HILLTOPADS_CONFIG.actionRectangleScriptSrc}
+                  placeholderComment="HILLTOPADS_BANNER_300x250_SCRIPT_HERE (300x250)"
+                />
+              </div>
             </form>
           )}
 
