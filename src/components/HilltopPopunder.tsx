@@ -15,6 +15,7 @@ export default function HilltopPopunder() {
           id="hilltopads-popunder"
           src={popunderSrc}
           strategy="afterInteractive"
+          referrerPolicy="no-referrer-when-downgrade"
           onError={() => {}}
         />
       ) : null}
@@ -25,6 +26,7 @@ export default function HilltopPopunder() {
           id="hilltopads-inpage-push"
           src={inPagePushSrc}
           strategy="afterInteractive"
+          referrerPolicy="no-referrer-when-downgrade"
           onError={() => {}}
         />
       ) : null}

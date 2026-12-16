@@ -4,8 +4,9 @@
  * Leaving any field empty ("") keeps the slot safely in placeholder mode.
  */
 export const HILLTOPADS_CONFIG = {
-  // HILLTOPADS_POPUNDER_SCRIPT_HERE
-  popunderScriptSrc: "",
+  // HILLTOPADS_POPUNDER_SCRIPT_HERE (Zone 7737077)
+  popunderScriptSrc:
+    "https://smooth-survey.com/c/Dj9/6gb.2Y5llySJW/Qd9_NCzGcAzWN/z-Al3UNuyX0J3_N/zmMO3rMpDAggxY",
 
   // HILLTOPADS_INPAGE_PUSH_SCRIPT_HERE
   inPagePushScriptSrc: "",
