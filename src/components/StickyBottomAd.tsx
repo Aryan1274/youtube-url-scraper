@@ -7,7 +7,7 @@ import { HILLTOPADS_CONFIG } from "@/lib/hilltopads";
 export default function StickyBottomAd() {
   const [dismissed, setDismissed] = useState(false);
 
-  if (dismissed) return null;
+  if (dismissed || !HILLTOPADS_CONFIG.stickyAnchorScriptSrc.trim()) return null;
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[999] flex justify-center px-2 pb-1">

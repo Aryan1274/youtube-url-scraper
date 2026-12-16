@@ -9,7 +9,8 @@ export const HILLTOPADS_CONFIG = {
     "https://smooth-survey.com/c/Dj9/6gb.2Y5llySJW/Qd9_NCzGcAzWN/z-Al3UNuyX0J3_N/zmMO3rMpDAggxY",
 
   // HILLTOPADS_INPAGE_PUSH_SCRIPT_HERE
-  inPagePushScriptSrc: "",
+  inPagePushScriptSrc:
+    "https://juvenilechoice.com/bbXoVRsLd.Gplj0DY_Wbcf/ueEmA9yupZNUglckBPsTIc-3/MGzLcTxXMiD/kktwNJztcgzrN-zCEOxiMVwP",
 
   // HILLTOPADS_DIRECT_LINK_URL_HERE (Smart Link triggered on Scrape / Download clicks)
   directLinkUrl: "",
@@ -18,10 +19,12 @@ export const HILLTOPADS_CONFIG = {
   topLeaderboardScriptSrc: "",
 
   // HILLTOPADS_BANNER_300x250_SCRIPT_HERE (Action Zone Medium Rectangle: 300x250)
-  actionRectangleScriptSrc: "",
+  actionRectangleScriptSrc:
+    "https://juvenilechoice.com/bOXdV.swd/Gilt0JYGWbcH/Meums9PurZ/UZlXkRP/T-cH3DM/z/c-wrO/DXUFttNOz/cfzzNHzKAF4POvQ_",
 
-  // HILLTOPADS_NATIVE_FAQ_BANNER_SCRIPT_HERE (Content / FAQ Native Banner)
-  contentNativeScriptSrc: "",
+  // HILLTOPADS_NATIVE_FAQ_BANNER_SCRIPT_HERE (Content / FAQ 300x250 Banner)
+  contentNativeScriptSrc:
+    "https://juvenilechoice.com/bOXdV.swd/Gilt0JYGWbcH/Meums9PurZ/UZlXkRP/T-cH3DM/z/c-wrO/DXUFttNOz/cfzzNHzKAF4POvQ_",
 
   // HILLTOPADS_STICKY_ANCHOR_SCRIPT_HERE (Sticky Bottom Anchor: 728x90 / 320x50)
   stickyAnchorScriptSrc: "",

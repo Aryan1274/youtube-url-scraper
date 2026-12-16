@@ -45,6 +45,7 @@ export default function AdSlot({
       script.src = src;
       script.async = true;
       script.defer = true;
+      script.referrerPolicy = "no-referrer-when-downgrade";
       script.setAttribute("data-cfasync", "false");
       script.onerror = () => {
         // Adblockers may block external ad scripts; fail silently without breaking UI
@@ -59,7 +60,9 @@ export default function AdSlot({
     };
   }, [scriptSrc]);
 
-  const hasScript = Boolean(scriptSrc?.trim());
+  if (!scriptSrc?.trim()) {
+    return null;
+  }
 
   return (
     <div
@@ -75,13 +78,7 @@ export default function AdSlot({
       <div
         ref={containerRef}
         className="flex flex-1 w-full items-center justify-center p-1"
-      >
-        {!hasScript && (
-          <span className="px-2 text-[11px] font-medium text-slate-400 select-none">
-            {placeholderComment}
-          </span>
-        )}
-      </div>
+      />
     </div>
   );
 }

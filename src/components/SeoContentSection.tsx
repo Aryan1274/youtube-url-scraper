@@ -85,9 +85,9 @@ export default function SeoContentSection() {
         <div className="flex justify-center">
           <AdSlot
             id="hilltopads-content-native"
-            variant="native"
+            variant="rectangle"
             scriptSrc={HILLTOPADS_CONFIG.contentNativeScriptSrc}
-            placeholderComment="HILLTOPADS_NATIVE_FAQ_BANNER_SCRIPT_HERE (728x90 / 336x280)"
+            placeholderComment="HILLTOPADS_NATIVE_FAQ_BANNER_SCRIPT_HERE (300x250)"
           />
         </div>
 
